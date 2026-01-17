@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Jejak Digital</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+        
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2d3748;
+        }
+        
+        .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 20px;
+            background: #dbeafe;
+            color: #1e40af;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            border: 1px solid #93c5fd;
+        }
+        
+        .nav-btn:hover {
+            background: #93c5fd;
+            transform: translateY(-3px);
+        }
+        
+        /* Quiz Container */
+        .quiz-container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+        }
+        
+        /* Quiz Header */
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .quiz-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+        
+        .quiz-subtitle {
+            color: #4a5568;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .quiz-progress {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f1f5f9;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .progress-info {
+            font-weight: 600;
+            color: #2d3748;
+        }
+        
+        .progress-bar {
+            flex-grow: 1;
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 5px;
+            margin: 0 20px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(to right, #3b82f6, #2563eb);
+            width: 10%;
+            border-radius: 5px;
+            transition: width 0.5s ease;
+        }
+        
+        .score-display {
+            font-weight: 700;
+            color: #3b82f6;
+            font-size: 18px;
+        }
+        
+        /* Question Container */
+        .question-container {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .question-container.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .question-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .question-number {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 20px;
+        }
+        
+        .question-text {
+            font-size: 20px;
+            font-weight: 600;
+            color: #2d3748;
+            line-height: 1.5;
+        }
+        
+        /* Answer Options */
+        .answer-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        @media (max-width: 600px) {
+            .answer-options {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .answer-btn {
+            padding: 25px;
+            border: 2px solid #e2e8f0;
+            background: white;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .answer-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            border-color: #93c5fd;
+        }
+        
+        .answer-btn.true {
+            border-color: #10b981;
+        }
+        
+        .answer-btn.false {
+            border-color: #ef4444;
+        }
+        
+        .answer-icon {
+            font-size: 40px;
+        }
+        
+        .answer-btn.true .answer-icon {
+            color: #10b981;
+        }
+        
+        .answer-btn.false .answer-icon {
+            color: #ef4444;
+        }
+        
+        .answer-label {
+            font-size: 24px;
+            font-weight: 700;
+        }
+        
+        .answer-btn.true .answer-label {
+            color: #10b981;
+        }
+        
+        .answer-btn.false .answer-label {
+            color: #ef4444;
+        }
+        
+        .answer-desc {
+            font-size: 14px;
+            color: #64748b;
+        }
+        
+        /* Feedback Section */
+        .feedback-container {
+            background: #f8fafc;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 25px;
+            display: none;
+            animation: slideUp 0.5s ease;
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .feedback-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .feedback-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+        }
+        
+        .feedback-icon.correct {
+            background: linear-gradient(135deg, #10b981, #059669);
+        }
+        
+        .feedback-icon.incorrect {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+        }
+        
+        .feedback-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #2d3748;
+        }
+        
+        .feedback-text {
+            color: #4a5568;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+        
+        .feedback-explanation {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #3b82f6;
+            margin-top: 15px;
+        }
+        
+        .feedback-explanation h4 {
+            color: #2d3748;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .feedback-explanation p {
+            color: #4a5568;
+            line-height: 1.6;
+        }
+        
+        /* Navigation Buttons */
+        .quiz-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        .nav-btn-quiz {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 30px;
+            background: #dbeafe;
+            color: #1e40af;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-btn-quiz:hover {
+            background: #93c5fd;
+            transform: translateY(-3px);
+        }
+        
+        .nav-btn-quiz:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+        
+        .nav-btn-quiz.next {
+            background: #3b82f6;
+            color: white;
+        }
+        
+        .nav-btn-quiz.next:hover {
+            background: #2563eb;
+        }
+        
+        /* Results Screen */
+        .results-container {
+            display: none;
+            text-align: center;
+            animation: fadeIn 0.8s ease;
+        }
+        
+        .results-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            font-size: 48px;
+            color: white;
+        }
+        
+        .results-title {
+            font-size: 36px;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 15px;
+        }
+        
+        .results-score {
+            font-size: 72px;
+            font-weight: 800;
+            background: linear-gradient(to right, #3b82f6, #2563eb);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+        }
+        
+        .results-message {
+            font-size: 18px;
+            color: #4a5568;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+        
+        .results-details {
+            background: #f8fafc;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+            text-align: left;
+        }
+        
+        .results-details h3 {
+            color: #2d3748;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .results-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-item {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #3b82f6;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: #64748b;
+            font-size: 14px;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 30px;
+            background: #dbeafe;
+            color: #1e40af;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .action-btn:hover {
+            background: #93c5fd;
+            transform: translateY(-3px);
+        }
+        
+        .action-btn.restart {
+            background: #10b981;
+            color: white;
+        }
+        
+        .action-btn.restart:hover {
+            background: #059669;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 25px;
+            color: #4a5568;
+            font-size: 14px;
+            border-top: 1px solid #e2e8f0;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .quiz-container {
+                padding: 25px;
+            }
+            
+            .quiz-title {
+                font-size: 28px;
+            }
+            
+            .question-text {
+                font-size: 18px;
+            }
+            
+            .results-score {
+                font-size: 60px;
+            }
+            
+            .results-title {
+                font-size: 30px;
+            }
+            
+            .header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .quiz-container {
+                padding: 20px;
+            }
+            
+            .quiz-title {
+                font-size: 24px;
+            }
+            
+            .results-score {
+                font-size: 48px;
+            }
+            
+            .results-title {
+                font-size: 26px;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .results-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-fingerprint"></i>
+                </div>
+                <div class="logo-text">Kuis Jejak Digital</div>
+            </div>
+            <a href="aktivitas.html" class="nav-btn">
+                <i class="fas fa-arrow-left"></i>
+                Kembali ke Aktivitas
+            </a>
+        </div>
+        
+        <!-- Quiz Container -->
+        <div class="quiz-container">
+            <!-- Quiz Header -->
+            <div class="quiz-header">
+                <h1 class="quiz-title">Kuis Jejak Digital</h1>
+                <p class="quiz-subtitle">Jawab 10 pertanyaan Benar/Salah untuk menguji pemahaman Anda tentang jejak digital</p>
+                
+                <div class="quiz-progress">
+                    <div class="progress-info">Pertanyaan <span id="current-question">1</span>/10</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                    <div class="score-display">Skor: <span id="current-score">0</span></div>
+                </div>
+            </div>
+            
+            <!-- Question 1 -->
+            <div class="question-container active" id="question-1">
+                <div class="question-header">
+                    <div class="question-number">1</div>
+                    <div class="question-text">Jejak digital hanya mencakup informasi yang sengaja dibagikan oleh pengguna di media sosial.</div>
+                </div>
+                
+                <div class="answer-options">
+                    <button class="answer-btn true" data-correct="false">
+                        <div class="answer-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="answer-label">BENAR</div>
+                        <div class="answer-desc">Pernyataan ini benar</div>
+                    </button>
+                    
+                    <button class="answer-btn false" data-correct="true">
+                        <div class="answer-icon">
+                            <i class="fas fa-times-circle"></i>
+                        </div>
+                        <div class="answer-label">SALAH</div>
+                        <div class="answer-desc">Pernyataan ini salah</div>
+                    </button>
+                </div>
+                
+                <div class="feedback-container" id="feedback-1">
+                    <div class="feedback-header">
+                        <div class="feedback-icon incorrect">
+                            <i class="fas fa-times"></i>
+                        </div>
+                        <div class="feedback-title">Jawaban Anda: BENAR</div>
+                    </div>
+                    <p class="feedback-text">Sayang sekali, jawaban Anda <strong>salah</strong>.</p>
+                    <div class="feedback-explanation">
+                        <h4><i class="fas fa-lightbulb"></i> Penjelasan</h4>
+                        <p>Pernyataan tersebut <strong>salah</strong> karena jejak digital mencakup BAIK informasi yang disengaja dibagikan (jejak aktif) MAUPUN data yang dikumpulkan tanpa sepengetahuan pengguna (jejak pasif) seperti cookies, riwayat pencarian, dan data lokasi.</p>
+                    </div>
+                </div>
+                
+                <div class="quiz-navigation">
+                    <button class="nav-btn-quiz prev" disabled>
+                        <i class="fas fa-chevron-left"></i> Sebelumnya
+                    </button>
+                    <button class="nav-btn-quiz next" id="next-1">
+                        Selanjutnya <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Question 2 -->
+            <div class="question-container" id="question-2">
+                <div class="question-header">
+                    <div class="question-number">2</div>
+                    <div class="question-text">Cookies browser adalah contoh dari jejak digital pasif.</div>
+                </div>
+                
+                <div class="answer-options">
+                    <button class="answer-btn true" data-correct="true">
+                        <div class="answer-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="answer-label">BENAR</div>
+                        <div class="answer-desc">Pernyataan ini benar</div>
+                    </button>
+                    
+                    <button class="answer-btn false" data-correct="false">
+                        <div class="answer-icon">
+                            <i class="fas fa-times-circle"></i>
+                        </div>
+                        <div class="answer-label">SALAH</div>
+                        <div class="answer-desc">Pernyataan ini salah</div>
+                    </button>
+                </div>
+                
+                <div class="feedback-container" id="feedback-2">
+                    <div class="feedback-header">
+                        <div class="feedback-icon correct">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="feedback-title">Jawaban Anda: BENAR</div>
+                    </div>
+                    <p class="feedback-text">Selamat! Jawaban Anda <strong>benar</strong>.</p>
+                    <div class="feedback-explanation">
+                        <h4><i class="fas fa-lightbulb"></i> Penjelasan</h4>
+                        <p>Pernyataan tersebut <strong>benar</strong>. Cookies browser termasuk jejak digital pasif karena dikumpulkan secara otomatis tanpa interaksi aktif pengguna, biasanya untuk melacak perilaku browsing dan preferensi.</p>
+                    </div>
+                </div>
+                
+                <div class="quiz-navigation">
+                    <button class="nav-btn-quiz prev" id="prev-2">
+                        <i class="fas fa-chevron-left"></i> Sebelumnya
+                    </button>
+                    <button class="nav-btn-quiz next" id="next-2">
+                        Selanjutnya <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Question 3 -->
+            <div class="question-container" id="question-3">
+                <div class="question-header">
+                    <div class="question-number">3</div>
+                    <div class="question-text">Jejak digital dapat dihapus sepenuhnya dari internet dengan mudah.</div>
+                </div>
+                
+                <div class="answer-options">
+                    <button class="answer-btn true" data-correct="false">
+                        <div class="answer-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="answer-label">BENAR</div>
+                        <div class="answer-desc">Pernyataan ini benar</div>
+                    </button>
+                    
+                    <button class="answer-btn false" data-correct="true">
+                        <div class="answer-icon">
+                            <i class="fas fa-times-circle"></i>
+                        </div>
+                        <div class="answer-label">SALAH</div>
+                        <div class="answer-desc">Pernyataan ini salah</div>
+                    </button>
+                </div>
+                
+                <div class="feedback-container" id="feedback-3">
+                    <div class="feedback-header">
+                        <div class="feedback-icon incorrect">
+                            <i class="fas fa-times"></i>
+                        </div>
+                        <div class="feedback-title">Jawaban Anda: BENAR</div>
+                    </div>
+                    <p class="feedback-text">Sayang sekali, jawaban Anda <strong>salah</strong>.</p>
+                    <div class="feedback-explanation">
+                        <h4><i class="fas fa-lightbulb"></i> Penjelasan</h4>
+                        <p>Pernyataan tersebut <strong>salah</strong>. Jejak digital bersifat permanen dan sulit dihapus sepenuhnya karena data bisa disimpan di banyak server, dicache oleh mesin pencari, atau dibagikan ulang oleh pengguna lain.</p>
+                    </div>
+                </div>
+                
+                <div class="quiz-navigation">
+                    <button class="nav-btn-quiz prev" id="prev-3">
+                        <i class="fas fa-chevron-left"></i> Sebelumnya
+                    </button>
+                    <button class="nav-btn-quiz next" id="next-3">
+                        Selanjutnya <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Question 4 -->
+            <div class="question-container" id="question-4">
+                <div class="question-header">
+                    <div class="question-number">4</div>
+                    <div class="question-text">Posting di media sosial adalah contoh jejak digital aktif.</div>
+                </div>
+                
+                <div class="answer-options">
+                    <button class="answer-btn true" data-correct="true">
+                        <div class="answer-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="answer-label">BENAR</div>
+                        <div class="answer-desc">Pernyataan ini benar</div>
+                    </button>
+                    
+                    <button class="answer-btn false" data-correct="false">
+                        <div class="answer-icon">
+                            <i class="fas fa-times-circle"></i>
+                        </div>
+                        <div class="answer-label">SALAH</div>
+                        <div class="answer-desc">Pernyataan ini salah</div>
+                    </button>
+                </div>
+                
+                <div class="feedback-container" id="feedback-4">
+                    <div class="feedback-header">
+                        <div class="feedback-icon correct">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="feedback-title">Jawaban Anda: BENAR</div>
+                    </div>
+                    <p class="feedback-text">Selamat! Jawaban Anda <strong>benar</strong>.</p>
+                    <div class="feedback-explanation">
+                        <h4><i class="fas fa-lightbulb"></i> Penjelasan</h4>
+                        <p>Pernyataan tersebut <strong>benar</strong>. Posting di media sosial termasuk jejak digital aktif karena dilakukan secara sadar dan sengaja oleh pengguna untuk membagikan informasi tentang diri mereka sendiri.</p>
+                    </div>
+                </div>
+                
+                <div class="quiz-navigation">
+                    <button class="nav-btn-quiz prev" id="prev-4">
+                        <i class="fas fa-chevron-left"></i> Sebelumnya
+                    </button>
+                    <button class="nav-btn-quiz next" id="next-4">
+                        Selanjutnya <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Question 5 -->
+            <div class="question-container" id="question-5">
+                <div class="question-header">
+                    <div class="question-number">5</div>
+                    <div class="question-text">Perusahaan tidak boleh menggunakan jejak digital dalam proses rekrutmen karyawan.</div>
+                </div>
+                
+                <div class="answer-options">
+                    <button class="answer-btn true" data-correct="false">
+                        <div class="answer-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="answer-label">BENAR</div>
+                        <div class="answer-desc">Pernyataan ini benar</div>
+                    </button>
+                    
+                    <button class="answer-btn false" data-correct="true">
+                        <div class="answer-icon">
+                            <i class="fas fa-times-circle"></i>
+                        </div>
+                        <div class="answer-label">SALAH</div>
+                        <div class="answer-desc">Pernyataan ini salah</div>
+                    </button>
+                </div>
+                
+                <div class="feedback-container" id="feedback-5">
+                    <div class="feedback-header">
+                        <div class="feedback-icon incorrect">
+                            <i class="fas fa-times"></i>
+                        </div>
+                        <div class="feedback-title">Jawaban Anda: BENAR</div>
+                    </div>
+                    <p class="feedback-text">Sayang sekali, jawaban Anda <strong>salah</strong>.</p>
+                    <div class="feedback-explanation">
+                        <h4><i class="fas fa-lightbulb"></i> Penjelasan</h4>
+                        <p>Pernyataan tersebut <strong>salah</strong>. Faktanya, 70% perusahaan melakukan pengecekan jejak digital calon karyawan, dan 57% menolak pelamar berdasarkan temuan online. Ini adalah praktik umum dalam rekrutmen modern.</p>
+                    </div>
+                </div>
+                
+                <div class="quiz-navigation">
+                    <button class="nav-btn-quiz prev" id="prev-5">
+                        <i class="fas fa-chevron-left"></i> Sebelumnya
+                    </button>
+                    <button class="nav-btn-quiz next" id="next-5">
+                        Selanjutnya <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Question 6 -->
+            <div class="question-container" id="question-6">
+                <div class="question-header">
+                    <div class="question-number">6</div>
+                    <div class="question-text">Data lokasi dari GPS smartphone adalah contoh jejak digital pasif.</div>
+                </div>
+                
+                <div class="answer-options">
+                    <button class="answer-btn true" data-correct="true">
+                        <div class="answer-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="answer-label">BENAR</div>
+                        <div class="answer-desc">Pernyataan ini benar</div>
+                    </button>
+                    
+                    <button class="answer-btn false" data-correct="false">
+                        <div class="answer-icon">
+                            <i class="fas fa-times-circle"></i>
+                        </div>
+                        <div class="answer-label">SALAH</div>
+                        <div class="answer-desc">Pernyataan ini salah</div>
+                    </button>
+                </div>
+                
+                <div class="feedback-container" id="feedback-6">
+                    <div class="feedback-header">
+                        <div class="feedback-icon correct">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="feedback-title">Jawaban Anda: BENAR</div>
+                    </div>
+                    <p class="feedback-text">Selamat! Jawaban Anda <strong>benar</strong>.</p>
+                    <div class="feedback-explanation">
+                        <h4><i class="fas fa-lightbulb"></i> Penjelasan</h4>
+                        <p>Pernyataan tersebut <strong>benar</strong>. Data lokasi dari GPS termasuk jejak digital pasif karena dikumpulkan secara otomatis oleh aplikasi dan perangkat, seringkali tanpa pengguna menyadari sepenuhnya atau memberikan persetujuan eksplisit.</p>
+                    </div>
+                </div>
+                
+                <div class="quiz-navigation">
+                    <button class="nav-btn-quiz prev" id="prev-6">
+                        <i class="fas fa-chevron-left"></i> Sebelumnya
+                    </button>
+                    <button class="nav-btn-quiz next" id="next-6">
+                        Selanjutnya <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Question 7 -->
+            <div class="question-container" id="question-7">
+                <div class="question-header">
+                    <div class="question-number">7</div>
+                    <div class="question-text">Hanya jejak digital aktif yang dapat mempengaruhi reputasi seseorang.</div>
+                </div>
+                
+                <div class="answer-options">
+                    <button class="answer-btn true" data-correct="false">
+                        <div class="answer-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="answer-label">BENAR</div>
+                        <div class="answer-desc">Pernyataan ini benar</div>
+                    </button>
+                    
+                    <button class="answer-btn false" data-correct="true">
+                        <div class="answer-icon">
+                            <i class="fas fa-times-circle"></i>
+                        </div>
+                        <div class="answer-label">SALAH</div>
+                        <div class="answer-desc">Pernyataan ini salah</div>
+                    </button>
+                </div>
+                
+                <div class="feedback-container" id="feedback-7">
+                    <div class="feedback-header">
+                        <div class="feedback-icon incorrect">
+                            <i class="fas fa-times"></i>
+                        </div>
+                        <div class="feedback-title">Jawaban Anda: BENAR</div>
+                    </div>
+                    <p class="feedback-text">Sayang sekali, jawaban Anda <strong>salah</strong>.</p>
+                    <div class="feedback-explanation">
+                        <h4><i class="fas fa-lightbulb"></i> Penjelasan</h4>
+                        <p>Pernyataan tersebut <strong>salah</strong>. Baik jejak aktif maupun pasif dapat mempengaruhi reputasi. Misalnya, data lokasi pasif dapat mengungkapkan pola aktivitas yang mungkin tidak ingin dibagikan, atau riwayat pencarian dapat mengungkapkan minat pribadi.</p>
+                    </div>
+                </div>
+                
+                <div class="quiz-navigation">
+                    <button class="nav-btn-quiz prev" id="prev-7">
+                        <i class="fas fa-chevron-left"></i> Sebelumnya
+                    </button>
+                    <button class="nav-btn-quiz next" id="next-7">
+                        Selanjutnya <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Question 8 -->
+            <div class="question-container" id="question-8">
+                <div class="question-header">
+                    <div class="question-number">8</div>
+                    <div class="question-text">Menggunakan kata sandi yang kuat dan unik adalah salah satu cara melindungi jejak digital.</div>
+                </div>
+                
+                <div class="answer-options">
+                    <button class="answer-btn true" data-correct="true">
+                        <div class="answer-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="answer-label">BENAR</div>
+                        <div class="answer-desc">Pernyataan ini benar</div>
+                    </button>
+                    
+                    <button class="answer-btn false" data-correct="false">
+                        <div class="answer-icon">
+                            <i class="fas fa-times-circle"></i>
+                        </div>
+                        <div class="answer-label">SALAH</div>
+                        <div class="answer-desc">Pernyataan ini salah</div>
+                    </button>
+                </div>
+                
+                <div class="feedback-container" id="feedback-8">
+                    <div class="feedback-header">
+                        <div class="feedback-icon correct">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="feedback-title">Jawaban Anda: BENAR</div>
+                    </div>
+                    <p class="feedback-text">Selamat! Jawaban Anda <strong>benar</strong>.</p>
+                    <div class="feedback-explanation">
+                        <h4><i class="fas fa-lightbulb"></i> Penjelasan</h4>
+                        <p>Pernyataan tersebut <strong>benar</strong>. Menggunakan kata sandi yang kuat dan unik membantu mencegah akses tidak sah ke akun online, yang pada gilirannya melindungi jejak digital dari pencurian atau penyalahgunaan.</p>
+                    </div>
+                </div>
+                
+                <div class="quiz-navigation">
+                    <button class="nav-btn-quiz prev" id="prev-8">
+                        <i class="fas fa-chevron-left"></i> Sebelumnya
+                    </button>
+                    <button class="nav-btn-quiz next" id="next-8">
+                        Selanjutnya <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Question 9 -->
+            <div class="question-container" id="question-9">
+                <div class="question-header">
+                    <div class="question-number">9</div>
+                    <div class="question-text">Jejak digital tidak memiliki implikasi hukum dan tidak dapat digunakan sebagai bukti di pengadilan.</div>
+                </div>
+                
+                <div class="answer-options">
+                    <button class="answer-btn true" data-correct="false">
+                        <div class="answer-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="answer-label">BENAR</div>
+                        <div class="answer-desc">Pernyataan ini benar</div>
+                    </button>
+                    
+                    <button class="answer-btn false" data-correct="true">
+                        <div class="answer-icon">
+                            <i class="fas fa-times-circle"></i>
+                        </div>
+                        <div class="answer-label">SALAH</div>
+                        <div class="answer-desc">Pernyataan ini salah</div>
+                    </button>
+                </div>
+                
+                <div class="feedback-container" id="feedback-9">
+                    <div class="feedback-header">
+                        <div class="feedback-icon incorrect">
+                            <i class="fas fa-times"></i>
+                        </div>
+                        <div class="feedback-title">Jawaban Anda: BENAR</div>
+                    </div>
+                    <p class="feedback-text">Sayang sekali, jawaban Anda <strong>salah</strong>.</p>
+                    <div class="feedback-explanation">
+                        <h4><i class="fas fa-lightbulb"></i> Penjelasan</h4>
+                        <p>Pernyataan tersebut <strong>salah</strong>. Jejak digital dapat digunakan sebagai bukti hukum di pengadilan. Email, pesan, posting media sosial, dan data lokasi sering digunakan dalam penyelidikan hukum dan persidangan.</p>
+                    </div>
+                </div>
+                
+                <div class="quiz-navigation">
+                    <button class="nav-btn-quiz prev" id="prev-9">
+                        <i class="fas fa-chevron-left"></i> Sebelumnya
+                    </button>
+                    <button class="nav-btn-quiz next" id="next-9">
+                        Selanjutnya <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Question 10 -->
+            <div class="question-container" id="question-10">
+                <div class="question-header">
+                    <div class="question-number">10</div>
+                    <div class="question-text">Mengatur pengaturan privasi di media sosial secara berkala adalah praktik baik dalam mengelola jejak digital.</div>
+                </div>
+                
+                <div class="answer-options">
+                    <button class="answer-btn true" data-correct="true">
+                        <div class="answer-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="answer-label">BENAR</div>
+                        <div class="answer-desc">Pernyataan ini benar</div>
+                    </button>
+                    
+                    <button class="answer-btn false" data-correct="false">
+                        <div class="answer-icon">
+                            <i class="fas fa-times-circle"></i>
+                        </div>
+                        <div class="answer-label">SALAH</div>
+                        <div class="answer-desc">Pernyataan ini salah</div>
+                    </button>
+                </div>
+                
+                <div class="feedback-container" id="feedback-10">
+                    <div class="feedback-header">
+                        <div class="feedback-icon correct">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="feedback-title">Jawaban Anda: BENAR</div>
+                    </div>
+                    <p class="feedback-text">Selamat! Jawaban Anda <strong>benar</strong>.</p>
+                    <div class="feedback-explanation">
+                        <h4><i class="fas fa-lightbulb"></i> Penjelasan</h4>
+                        <p>Pernyataan tersebut <strong>benar</strong>. Mengatur pengaturan privasi secara berkala membantu mengontrol siapa yang dapat melihat informasi pribadi Anda dan mengurangi risiko penyalahgunaan data, yang merupakan bagian penting dari pengelolaan jejak digital.</p>
+                    </div>
+                </div>
+                
+                <div class="quiz-navigation">
+                    <button class="nav-btn-quiz prev" id="prev-10">
+                        <i class="fas fa-chevron-left"></i> Sebelumnya
+                    </button>
+                    <button class="nav-btn-quiz next" id="next-10">
+                        Selesai <i class="fas fa-flag-checkered"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Results Screen -->
+            <div class="results-container" id="results-screen">
+                <div class="results-icon">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <h2 class="results-title">Kuis Selesai!</h2>
+                <div class="results-score" id="final-score">0/10</div>
+                <p class="results-message" id="result-message">Pesan hasil akan muncul di sini</p>
+                
+                <div class="results-details">
+                    <h3><i class="fas fa-chart-bar"></i> Statistik Kuis</h3>
+                    <div class="results-stats">
+                        <div class="stat-item">
+                            <div class="stat-value" id="correct-count">0</div>
+                            <div class="stat-label">Jawaban Benar</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="incorrect-count">0</div>
+                            <div class="stat-label">Jawaban Salah</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="percentage">0%</div>
+                            <div class="stat-label">Persentase</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="time-spent">0s</div>
+                            <div class="stat-label">Waktu</div>
+                        </div>
+                    </div>
+                    
+                    <h3 style="margin-top: 20px;"><i class="fas fa-star"></i> Penilaian</h3>
+                    <p id="performance-rating">Penilaian akan muncul di sini</p>
+                </div>
+                
+                <div class="action-buttons">
+                    <a href="aktivitas.html" class="action-btn">
+                        <i class="fas fa-arrow-left"></i> Kembali ke Aktivitas
+                    </a>
+                    <button class="action-btn restart" id="restart-btn">
+                        <i class="fas fa-redo"></i> Ulangi Kuis
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <p>Kuis Jejak Digital | Modul Ajar Informatika</p>
+            <p><i class="far fa-copyright"></i> 2023 | Hak Cipta Dilindungi</p>
+        </div>
+    </div>
+
+    <script>
+        // Quiz Variables
+        let currentQuestion = 1;
+        let score = 0;
+        let answers = [];
+        let startTime = new Date();
+        let questionTimes = [];
+        
+        // DOM Elements
+        const currentQuestionEl = document.getElementById('current-question');
+        const currentScoreEl = document.getElementById('current-score');
+        const progressFillEl = document.getElementById('progress-fill');
+        
+        // Initialize Quiz
+        function initQuiz() {
+            updateProgress();
+            attachEventListeners();
+        }
+        
+        // Update progress bar and counters
+        function updateProgress() {
+            currentQuestionEl.textContent = currentQuestion;
+            currentScoreEl.textContent = score;
+            progressFillEl.style.width = `${(currentQuestion - 1) * 10}%`;
+        }
+        
+        // Attach event listeners to all buttons
+        function attachEventListeners() {
+            // Answer buttons
+            document.querySelectorAll('.answer-btn').forEach(btn => {
+                btn.addEventListener('click', handleAnswer);
+            });
+            
+            // Next buttons
+            for (let i = 1; i <= 10; i++) {
+                const nextBtn = document.getElementById(`next-${i}`);
+                if (nextBtn) {
+                    nextBtn.addEventListener('click', () => nextQuestion(i));
+                }
+            }
+            
+            // Previous buttons
+            for (let i = 2; i <= 10; i++) {
+                const prevBtn = document.getElementById(`prev-${i}`);
+                if (prevBtn) {
+                    prevBtn.addEventListener('click', () => prevQuestion(i));
+                }
+            }
+            
+            // Restart button
+            const restartBtn = document.getElementById('restart-btn');
+            if (restartBtn) {
+                restartBtn.addEventListener('click', restartQuiz);
+            }
+        }
+        
+        // Handle answer selection
+        function handleAnswer(e) {
+            const btn = e.currentTarget;
+            const questionContainer = btn.closest('.question-container');
+            const questionId = questionContainer.id.split('-')[1];
+            const isCorrect = btn.getAttribute('data-correct') === 'true';
+            const selectedAnswer = btn.classList.contains('true') ? 'Benar' : 'Salah';
+            
+            // Record answer
+            answers[questionId - 1] = {
+                selected: selectedAnswer,
+                isCorrect: isCorrect,
+                time: new Date()
+            };
+            
+            // Update score if correct
+            if (isCorrect) {
+                score++;
+            }
+            
+            // Show feedback
+            const feedbackEl = document.getElementById(`feedback-${questionId}`);
+            feedbackEl.style.display = 'block';
+            
+            // Update feedback title based on answer
+            const feedbackTitle = feedbackEl.querySelector('.feedback-title');
+            feedbackTitle.textContent = `Jawaban Anda: ${selectedAnswer}`;
+            
+            // Update feedback icon and message
+            const feedbackIcon = feedbackEl.querySelector('.feedback-icon');
+            const feedbackText = feedbackEl.querySelector('.feedback-text');
+            
+            if (isCorrect) {
+                feedbackIcon.className = 'feedback-icon correct';
+                feedbackIcon.innerHTML = '<i class="fas fa-check"></i>';
+                feedbackText.innerHTML = 'Selamat! Jawaban Anda <strong>benar</strong>.';
+            } else {
+                feedbackIcon.className = 'feedback-icon incorrect';
+                feedbackIcon.innerHTML = '<i class="fas fa-times"></i>';
+                feedbackText.innerHTML = 'Sayang sekali, jawaban Anda <strong>salah</strong>.';
+            }
+            
+            // Disable answer buttons
+            questionContainer.querySelectorAll('.answer-btn').forEach(btn => {
+                btn.disabled = true;
+                btn.style.opacity = '0.6';
+                btn.style.cursor = 'not-allowed';
+            });
+            
+            // Enable next button
+            const nextBtn = document.getElementById(`next-${questionId}`);
+            if (nextBtn) {
+                nextBtn.disabled = false;
+            }
+            
+            // Update progress
+            updateProgress();
+        }
+        
+        // Move to next question
+        function nextQuestion(current) {
+            // Record time for current question
+            if (current <= 10) {
+                questionTimes[current - 1] = (new Date() - startTime) / 1000;
+            }
+            
+            // Hide current question
+            document.getElementById(`question-${current}`).classList.remove('active');
+            
+            if (current < 10) {
+                // Show next question
+                document.getElementById(`question-${current + 1}`).classList.add('active');
+                currentQuestion = current + 1;
+                updateProgress();
+            } else {
+                // Show results
+                showResults();
+            }
+        }
+        
+        // Move to previous question
+        function prevQuestion(current) {
+            // Hide current question
+            document.getElementById(`question-${current}`).classList.remove('active');
+            
+            // Show previous question
+            document.getElementById(`question-${current - 1}`).classList.add('active');
+            currentQuestion = current - 1;
+            updateProgress();
+        }
+        
+        // Show results
+        function showResults() {
+            // Calculate total time
+            const totalTime = Math.round((new Date() - startTime) / 1000);
+            
+            // Calculate correct answers
+            const correctCount = answers.filter(a => a && a.isCorrect).length;
+            const incorrectCount = 10 - correctCount;
+            const percentage = Math.round((correctCount / 10) * 100);
+            
+            // Update results
+            document.getElementById('final-score').textContent = `${score}/10`;
+            document.getElementById('correct-count').textContent = correctCount;
+            document.getElementById('incorrect-count').textContent = incorrectCount;
+            document.getElementById('percentage').textContent = `${percentage}%`;
+            document.getElementById('time-spent').textContent = `${totalTime}s`;
+            
+            // Set result message
+            const messageEl = document.getElementById('result-message');
+            const ratingEl = document.getElementById('performance-rating');
+            
+            if (percentage >= 90) {
+                messageEl.textContent = "Luar biasa! Anda menguasai materi jejak digital dengan sangat baik.";
+                ratingEl.textContent = "⭐⭐⭐⭐⭐ - Sangat Baik";
+                ratingEl.style.color = "#10b981";
+            } else if (percentage >= 70) {
+                messageEl.textContent = "Bagus! Pemahaman Anda tentang jejak digital sudah baik.";
+                ratingEl.textContent = "⭐⭐⭐⭐ - Baik";
+                ratingEl.style.color = "#3b82f6";
+            } else if (percentage >= 50) {
+                messageEl.textContent = "Cukup baik. Anda memahami dasar-dasar jejak digital.";
+                ratingEl.textContent = "⭐⭐⭐ - Cukup";
+                ratingEl.style.color = "#f59e0b";
+            } else {
+                messageEl.textContent = "Perlu belajar lagi. Pelajari kembali materi jejak digital untuk pemahaman yang lebih baik.";
+                ratingEl.textContent = "⭐⭐ - Perlu Perbaikan";
+                ratingEl.style.color = "#ef4444";
+            }
+            
+            // Hide quiz questions, show results
+            document.querySelectorAll('.question-container').forEach(q => {
+                q.style.display = 'none';
+            });
+            document.getElementById('results-screen').style.display = 'block';
+            document.querySelector('.quiz-progress').style.display = 'none';
+        }
+        
+        // Restart quiz
+        function restartQuiz() {
+            // Reset variables
+            currentQuestion = 1;
+            score = 0;
+            answers = [];
+            startTime = new Date();
+            questionTimes = [];
+            
+            // Reset UI
+            document.querySelectorAll('.question-container').forEach((q, index) => {
+                q.style.display = 'block';
+                q.classList.remove('active');
+                
+                // Reset answer buttons
+                q.querySelectorAll('.answer-btn').forEach(btn => {
+                    btn.disabled = false;
+                    btn.style.opacity = '1';
+                    btn.style.cursor = 'pointer';
+                });
+                
+                // Hide feedback
+                const feedbackEl = document.getElementById(`feedback-${index + 1}`);
+                if (feedbackEl) {
+                    feedbackEl.style.display = 'none';
+                }
+                
+                // Reset next buttons
+                const nextBtn = document.getElementById(`next-${index + 1}`);
+                if (nextBtn) {
+                    nextBtn.disabled = true;
+                }
+            });
+            
+            // Show first question
+            document.getElementById('question-1').classList.add('active');
+            
+            // Hide results, show quiz
+            document.getElementById('results-screen').style.display = 'none';
+            document.querySelector('.quiz-progress').style.display = 'flex';
+            
+            // Update progress
+            updateProgress();
+        }
+        
+        // Start quiz
+        document.addEventListener('DOMContentLoaded', initQuiz);
+        
+        // Add hover effects
+        document.querySelectorAll('.answer-btn').forEach(btn => {
+            btn.addEventListener('mouseenter', function() {
+                if (!this.disabled) {
+                    this.style.transform = 'translateY(-5px)';
+                }
+            });
+            
+            btn.addEventListener('mouseleave', function() {
+                if (!this.disabled) {
+                    this.style.transform = 'translateY(0)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

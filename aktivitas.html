@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aktivitas - Jejak Digital</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #4f6df5, #3a56d5);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+        
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2d3748;
+        }
+        
+        .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 20px;
+            background: #f7fafc;
+            color: #4a5568;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .nav-btn:hover {
+            background: #edf2f7;
+            transform: translateY(-3px);
+        }
+        
+        .nav-btn i {
+            font-size: 14px;
+        }
+        
+        /* Page Title */
+        .page-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .page-title h1 {
+            font-size: 32px;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+        
+        .page-title p {
+            color: #4a5568;
+            font-size: 16px;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 100%;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+        
+        .card-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            font-size: 32px;
+            color: white;
+        }
+        
+        .card-1 .card-icon {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+        }
+        
+        .card-2 .card-icon {
+            background: linear-gradient(135deg, #10b981, #059669);
+        }
+        
+        .card-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 15px;
+        }
+        
+        .card-desc {
+            color: #4a5568;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            flex-grow: 1;
+        }
+        
+        .card-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 25px;
+            background: #f7fafc;
+            color: #4a5568;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            border: 1px solid #e2e8f0;
+            width: 100%;
+            justify-content: center;
+        }
+        
+        .card-btn:hover {
+            transform: translateY(-3px);
+        }
+        
+        .card-1 .card-btn {
+            background: #dbeafe;
+            color: #1e40af;
+            border-color: #93c5fd;
+        }
+        
+        .card-1 .card-btn:hover {
+            background: #93c5fd;
+        }
+        
+        .card-2 .card-btn {
+            background: #d1fae5;
+            color: #065f46;
+            border-color: #a7f3d0;
+        }
+        
+        .card-2 .card-btn:hover {
+            background: #a7f3d0;
+        }
+        
+        /* Modal untuk Tugas */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            width: 100%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            animation: modalFadeIn 0.3s ease;
+        }
+        
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .modal-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .modal-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: white;
+            background: linear-gradient(135deg, #10b981, #059669);
+        }
+        
+        .modal-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2d3748;
+            flex-grow: 1;
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: #94a3b8;
+            cursor: pointer;
+            padding: 5px;
+        }
+        
+        .modal-close:hover {
+            color: #64748b;
+        }
+        
+        .task-instruction {
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-left: 4px solid #10b981;
+        }
+        
+        .task-instruction h3 {
+            color: #2d3748;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .task-instruction p {
+            color: #4a5568;
+            line-height: 1.6;
+        }
+        
+        .task-list {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+        
+        .task-list li {
+            padding: 15px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+        
+        .task-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .task-number {
+            width: 30px;
+            height: 30px;
+            background: #d1fae5;
+            color: #065f46;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        
+        .task-text {
+            flex-grow: 1;
+        }
+        
+        .task-text strong {
+            display: block;
+            margin-bottom: 5px;
+            color: #2d3748;
+        }
+        
+        .task-text p {
+            color: #4a5568;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        .submit-section {
+            background: #f1f5f9;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .submit-section h3 {
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+        
+        .submit-section p {
+            color: #475569;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background: #10b981;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .submit-btn:hover {
+            background: #059669;
+            transform: translateY(-3px);
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 25px;
+            color: #4a5568;
+            font-size: 14px;
+            border-top: 1px solid #e2e8f0;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .cards-grid {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+            
+            .card {
+                padding: 25px;
+            }
+            
+            .header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .page-title h1 {
+                font-size: 28px;
+            }
+            
+            .modal-content {
+                padding: 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .card {
+                padding: 20px;
+            }
+            
+            .card-icon {
+                width: 70px;
+                height: 70px;
+                font-size: 28px;
+            }
+            
+            .page-title h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-fingerprint"></i>
+                </div>
+                <div class="logo-text">Jejak Digital</div>
+            </div>
+            <a href="index.html" class="nav-btn">
+                <i class="fas fa-arrow-left"></i>
+                Kembali ke Beranda
+            </a>
+        </div>
+        
+        <!-- Page Title -->
+        <div class="page-title">
+            <h1>Aktivitas Pembelajaran</h1>
+            <p>Uji pemahaman dan terapkan pengetahuan Anda tentang jejak digital melalui kuis dan tugas interaktif.</p>
+        </div>
+        
+        <!-- Cards Grid -->
+        <div class="cards-grid">
+            <!-- Card 1: Kuis -->
+            <div class="card card-1">
+                <div class="card-icon">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+                <h3 class="card-title">Kuis Interaktif</h3>
+                <p class="card-desc">
+                    Uji pengetahuan Anda tentang jejak digital dengan kuis pilihan ganda yang interaktif. Jawab 10 pertanyaan dan dapatkan skor Anda.
+                </p>
+                <a href="kuis.html" class="card-btn">
+                    <i class="fas fa-play-circle"></i>
+                    Mulai Kuis
+                </a>
+            </div>
+            
+            <!-- Card 2: Tugas -->
+            <div class="card card-2">
+                <div class="card-icon">
+                    <i class="fas fa-tasks"></i>
+                </div>
+                <h3 class="card-title">Tugas Praktis</h3>
+                <p class="card-desc">
+                    Terapkan pengetahuan Anda dalam studi kasus nyata. Analisis dan buat rekomendasi berdasarkan skenario yang diberikan.
+                </p>
+                <button class="card-btn" id="tugasBtn">
+                    <i class="fas fa-eye"></i>
+                    Lihat Tugas
+                </button>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <p>Portal Pembelajaran Jejak Digital | Modul Ajar Informatika</p>
+            <p><i class="far fa-copyright"></i> 2023 | Hak Cipta Dilindungi</p>
+        </div>
+    </div>
+    
+    <!-- Modal Tugas -->
+    <div class="modal" id="tugasModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-icon">
+                    <i class="fas fa-tasks"></i>
+                </div>
+                <h3 class="modal-title">Tugas Praktis Jejak Digital</h3>
+                <button class="modal-close" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="task-instruction">
+                <h3><i class="fas fa-info-circle"></i> Instruksi Tugas</h3>
+                <p>Baca studi kasus berikut dengan seksama, kemudian jawab pertanyaan-pertanyaan yang diberikan. Tugas ini bertujuan untuk mengaplikasikan pemahaman Anda tentang jejak digital dalam situasi nyata.</p>
+            </div>
+            
+            <div class="task-instruction" style="border-left-color: #3b82f6;">
+                <h3><i class="fas fa-book"></i> Studi Kasus</h3>
+                <p><strong>Andi</strong>, seorang siswa SMA, sangat aktif di media sosial. Ia sering membagikan foto aktivitas sehari-hari, lokasi tempat yang dikunjungi, dan pendapat pribadi tentang berbagai hal. Suatu hari, Andi mendaftar beasiswa ke sebuah universitas ternama. Panitia seleksi melakukan pengecekan jejak digital Andi dan menemukan beberapa konten yang dianggap tidak pantas dari akun media sosialnya.</p>
+            </div>
+            
+            <h3 style="color: #2d3748; margin: 20px 0 15px;">Pertanyaan Tugas:</h3>
+            <ul class="task-list">
+                <li>
+                    <div class="task-number">1</div>
+                    <div class="task-text">
+                        <strong>Analisis Jenis Jejak Digital</strong>
+                        <p>Identifikasi jenis jejak digital (aktif/pasif) yang ditinggalkan Andi berdasarkan studi kasus tersebut. Berikan contoh dari kasus ini.</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="task-number">2</div>
+                    <div class="task-text">
+                        <strong>Dampak Jejak Digital</strong>
+                        <p>Jelaskan bagaimana jejak digital Andi dapat memengaruhi proses seleksi beasiswa tersebut. Apa konsekuensi yang mungkin dialami Andi?</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="task-number">3</div>
+                    <div class="task-text">
+                        <strong>Rekomendasi Perbaikan</strong>
+                        <p>Berdasarkan pengetahuan tentang pengelolaan jejak digital, berikan 3 rekomendasi konkret yang dapat dilakukan Andi untuk memperbaiki situasi ini.</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="task-number">4</div>
+                    <div class="task-text">
+                        <strong>Pencegahan di Masa Depan</strong>
+                        <p>Buatlah panduan sederhana berisi 5 langkah yang dapat diikuti oleh Andi (dan remaja pada umumnya) untuk mengelola jejak digital dengan lebih baik di masa depan.</p>
+                    </div>
+                </li>
+            </ul>
+            
+            <div class="submit-section">
+                <h3><i class="fas fa-paper-plane"></i> Pengumpulan Tugas</h3>
+                <p>Jawaban dapat diketik dalam dokumen Word atau PDF. Pastikan nama dan kelas Anda tercantum. Kirimkan jawaban melalui platform yang telah ditentukan oleh guru/pengajar.</p>
+                <p><strong>Batas Waktu:</strong> 7 hari dari pemberian tugas</p>
+                <button class="submit-btn" id="submitBtn">
+                    <i class="fas fa-check-circle"></i>
+                    Tandai sebagai Selesai
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Modal untuk Tugas
+        const tugasBtn = document.getElementById('tugasBtn');
+        const tugasModal = document.getElementById('tugasModal');
+        const closeModal = document.getElementById('closeModal');
+        const submitBtn = document.getElementById('submitBtn');
+        
+        // Buka modal saat tombol tugas diklik
+        tugasBtn.addEventListener('click', function() {
+            tugasModal.style.display = 'flex';
+        });
+        
+        // Tutup modal saat tombol close diklik
+        closeModal.addEventListener('click', function() {
+            tugasModal.style.display = 'none';
+        });
+        
+        // Tutup modal saat klik di luar konten modal
+        tugasModal.addEventListener('click', function(e) {
+            if (e.target === tugasModal) {
+                tugasModal.style.display = 'none';
+            }
+        });
+        
+        // Submit tugas
+        submitBtn.addEventListener('click', function() {
+            // Simulasi pengumpulan tugas
+            this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Mengirim...';
+            this.disabled = true;
+            
+            setTimeout(() => {
+                alert('Tugas berhasil dikumpulkan! Guru/pengajar akan meninjau jawaban Anda.');
+                this.innerHTML = '<i class="fas fa-check-circle"></i> Tugas Terkirim';
+                tugasModal.style.display = 'none';
+                
+                // Reset tombol setelah beberapa saat
+                setTimeout(() => {
+                    this.innerHTML = '<i class="fas fa-check-circle"></i> Tandai sebagai Selesai';
+                    this.disabled = false;
+                }, 2000);
+            }, 1500);
+        });
+        
+        // Tutup modal dengan tombol ESC
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                tugasModal.style.display = 'none';
+            }
+        });
+        
+        // Animasi hover pada card
+        const cards = document.querySelectorAll('.card');
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+        
+        // Animasi tombol
+        const buttons = document.querySelectorAll('.card-btn');
+        buttons.forEach(button => {
+            button.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-3px)';
+            });
+            
+            button.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>

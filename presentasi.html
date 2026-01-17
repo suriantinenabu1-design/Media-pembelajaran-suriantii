@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jejak Digital - Presentasi Modern</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #dbeafe;
+            --secondary: #0ea5e9;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --gray-light: #e2e8f0;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --card-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e6f7ff 50%, #f0f9ff 100%);
+            color: var(--dark);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        /* Header Styling */
+        .header {
+            background: white;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+            padding: 1.2rem 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo-icon {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
+        }
+        
+        .logo-text {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.6rem;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .nav-btn {
+            background: var(--primary-light);
+            color: var(--primary);
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 2px 5px rgba(37, 99, 235, 0.1);
+        }
+        
+        .nav-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(37, 99, 235, 0.2);
+        }
+        
+        /* Presentation Container - PERUBAHAN UTAMA */
+        .presentation-container {
+            max-width: 1100px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+        
+        .slides-wrapper {
+            position: relative;
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            /* Menghapus height tetap dan menggunakan min-height */
+            min-height: 620px;
+            max-height: 90vh;
+            overflow-y: auto; /* Menambahkan scroll vertikal */
+        }
+        
+        /* Scrollbar styling */
+        .slides-wrapper::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .slides-wrapper::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        
+        .slides-wrapper::-webkit-scrollbar-thumb {
+            background: var(--primary-light);
+            border-radius: 10px;
+        }
+        
+        .slides-wrapper::-webkit-scrollbar-thumb:hover {
+            background: var(--primary);
+        }
+        
+        /* Slides Styling */
+        .slides {
+            position: relative;
+            min-height: 100%;
+        }
+        
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            min-height: 100%;
+            padding: 3rem;
+            opacity: 0;
+            transform: translateX(80px);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start; /* Ubah dari center ke flex-start */
+        }
+        
+        .slide.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .slide-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2.5rem;
+        }
+        
+        .slide-number {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-right: 1.5rem;
+            box-shadow: 0 6px 15px rgba(37, 99, 235, 0.2);
+        }
+        
+        .slide-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 2.4rem;
+            color: var(--dark);
+            line-height: 1.2;
+        }
+        
+        .slide-title span {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .slide-content {
+            font-size: 1.15rem;
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+            max-width: 90%;
+            flex-grow: 1;
+            overflow-y: visible; /* Pastikan konten bisa discroll */
+        }
+        
+        .highlight-box {
+            background: var(--primary-light);
+            border-left: 4px solid var(--primary);
+            padding: 1.5rem;
+            border-radius: 0 12px 12px 0;
+            margin: 1.5rem 0;
+        }
+        
+        .icon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .icon-item {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            border: 1px solid var(--gray-light);
+        }
+        
+        .icon-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary);
+        }
+        
+        .icon-item i {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .icon-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+        
+        .icon-desc {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        .tips-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .tip-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.8rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--gray-light);
+            transition: var(--transition);
+        }
+        
+        .tip-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        }
+        
+        .tip-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.2rem;
+            font-size: 1.3rem;
+            color: white;
+        }
+        
+        .tip-1 { background: linear-gradient(135deg, #3b82f6, #60a5fa); }
+        .tip-2 { background: linear-gradient(135deg, #10b981, #34d399); }
+        .tip-3 { background: linear-gradient(135deg, #f59e0b, #fbbf24); }
+        .tip-4 { background: linear-gradient(135deg, #8b5cf6, #a78bfa); }
+        .tip-5 { background: linear-gradient(135deg, #ef4444, #f87171); }
+        .tip-6 { background: linear-gradient(135deg, #06b6d4, #22d3ee); }
+        
+        .tip-title {
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            color: var(--dark);
+        }
+        
+        /* Slide Navigation - PERBAIKAN POSISI */
+        .slide-nav {
+            position: sticky; /* Ubah dari absolute ke sticky */
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            border-top: 1px solid var(--gray-light);
+            margin-top: auto; /* Dorong navigasi ke bawah konten */
+        }
+        
+        .nav-button {
+            background: white;
+            color: var(--primary);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--gray-light);
+        }
+        
+        .nav-button:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2);
+        }
+        
+        .nav-button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+        
+        .slide-indicators {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--gray-light);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .indicator.active {
+            background: var(--primary);
+            transform: scale(1.3);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+        }
+        
+        .slide-counter {
+            font-weight: 600;
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 1.5rem;
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-top: 2rem;
+        }
+        
+        .footer-line {
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            margin: 0.8rem auto;
+            border-radius: 3px;
+        }
+        
+        /* Responsive - PERBAIKAN UNTUK MOBILE */
+        @media (max-width: 992px) {
+            .slides-wrapper {
+                min-height: 680px;
+                max-height: 85vh;
+            }
+            
+            .slide {
+                padding: 2.5rem;
+            }
+            
+            .icon-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .tips-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1.2rem;
+            }
+            
+            .slides-wrapper {
+                min-height: 700px;
+                max-height: 82vh;
+            }
+            
+            .slide {
+                padding: 2rem;
+            }
+            
+            .slide-title {
+                font-size: 2rem;
+            }
+            
+            .slide-content {
+                max-width: 100%;
+            }
+            
+            .icon-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .slide-nav {
+                padding: 1rem 2rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .presentation-container {
+                padding: 0 1rem;
+                margin: 1rem auto;
+            }
+            
+            .slides-wrapper {
+                min-height: 750px;
+                max-height: 78vh;
+            }
+            
+            .slide {
+                padding: 1.5rem;
+            }
+            
+            .slide-title {
+                font-size: 1.8rem;
+            }
+            
+            .slide-content {
+                font-size: 1rem;
+            }
+            
+            .nav-btn {
+                padding: 0.7rem 1.2rem;
+                font-size: 0.9rem;
+            }
+            
+            .slide-nav {
+                padding: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+            
+            .nav-button {
+                order: 1;
+            }
+            
+            .slide-indicators {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+                margin-top: 10px;
+            }
+            
+            .slide-counter {
+                order: 2;
+            }
+        }
+        
+        @media (max-height: 700px) {
+            .slides-wrapper {
+                max-height: 75vh;
+            }
+            
+            .slide-header {
+                margin-bottom: 1.5rem;
+            }
+            
+            .slide-title {
+                font-size: 2rem;
+            }
+            
+            .icon-grid {
+                gap: 1rem;
+                margin-top: 1.5rem;
+            }
+            
+            .icon-item {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fas fa-fingerprint"></i>
+            </div>
+            <div class="logo-text">Jejak Digital</div>
+        </div>
+        <div class="nav-buttons">
+            <a href="index.html" class="nav-btn">
+                <i class="fas fa-home"></i>
+                <span>Beranda</span>
+            </a>
+            <a href="aktivitas.html" class="nav-btn">
+                <i class="fas fa-tasks"></i>
+                <span>Aktivitas</span>
+            </a>
+        </div>
+    </div>
+    
+    <!-- Presentation Container -->
+    <div class="presentation-container">
+        <div class="slides-wrapper">
+            <div class="slides">
+                <!-- Slide 1: Pengertian Jejak Digital -->
+                <div class="slide active">
+                    <div class="slide-header">
+                        <div class="slide-number">01</div>
+                        <h1 class="slide-title">Pengertian Jejak Digital</span></h1>
+                    </div>
+                    
+                    <div class="slide-content">
+                        <p><strong>Jejak Digital</strong> adalah rekam jejak data yang ditinggalkan pengguna saat beraktivitas di internet. Seperti sidik jari di dunia maya yang mencatat setiap interaksi online.</p>
+                        
+                        <div class="highlight-box">
+                            <p><i class="fas fa-quote-left"></i> Setiap klik, pencarian, unggahan, dan interaksi online meninggalkan jejak yang dapat dilacak dan dianalisis.</p>
+                        </div>
+                        
+                        <p>Jejak digital dikenal juga sebagai:</p>
+                        <div class="icon-grid">
+                            <div class="icon-item">
+                                <i class="fas fa-shoe-prints"></i>
+                                <div class="icon-title">Digital Footprint</div>
+                                <div class="icon-desc">Jejak langkah digital</div>
+                            </div>
+                            <div class="icon-item">
+                                <i class="fas fa-shadow"></i>
+                                <div class="icon-title">Bayangan Digital</div>
+                                <div class="icon-desc">Shadow di dunia online</div>
+                            </div>
+                            <div class="icon-item">
+                                <i class="fas fa-broadcast-tower"></i>
+                                <div class="icon-title">Jejak Elektronik</div>
+                                <div class="icon-desc">Rekam elektronik aktivitas</div>
+                            </div>
+                            <div class="icon-item">
+                                <i class="fas fa-history"></i>
+                                <div class="icon-title">Riwayat Digital</div>
+                                <div class="icon-desc">Histori aktivitas online</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="slide-nav">
+                        <button class="nav-button" id="prevBtn" disabled>
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        
+                        <div class="slide-indicators">
+                            <div class="indicator active" data-slide="0"></div>
+                            <div class="indicator" data-slide="1"></div>
+                            <div class="indicator" data-slide="2"></div>
+                            <div class="indicator" data-slide="3"></div>
+                            <div class="indicator" data-slide="4"></div>
+                            <div class="indicator" data-slide="5"></div>
+                        </div>
+                        
+                        <div class="slide-counter">Slide 1 dari 6</div>
+                        
+                        <button class="nav-button" id="nextBtn">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Slide 2: Jejak Digital Aktif -->
+                <div class="slide">
+                    <div class="slide-header">
+                        <div class="slide-number">02</div>
+                        <h1 class="slide-title">Jejak Digital Aktif</span></h1>
+                    </div>
+                    
+                    <div class="slide-content">
+                        <p>Jejak digital aktif dibuat <strong>secara sengaja</strong> oleh pengguna ketika mereka membagikan informasi tentang diri mereka sendiri secara online.</p>
+                        
+                        <div class="highlight-box">
+                            <p><i class="fas fa-user-check"></i> Jejak aktif adalah informasi yang Anda sadari dan dengan sukarela bagikan ke publik atau platform online.</p>
+                        </div>
+                        
+                        <p><strong>Contoh Jejak Digital Aktif:</strong></p>
+                        <div class="icon-grid">
+                            <div class="icon-item">
+                                <i class="fab fa-facebook"></i>
+                                <div class="icon-title">Posting Media Sosial</div>
+                                <div class="icon-desc">Status, foto, video di platform sosial</div>
+                            </div>
+                            <div class="icon-item">
+                                <i class="fas fa-comment-alt"></i>
+                                <div class="icon-title">Komentar & Forum</div>
+                                <div class="icon-desc">Partisipasi diskusi online</div>
+                            </div>
+                            <div class="icon-item">
+                                <i class="fas fa-envelope"></i>
+                                <div class="icon-title">Email & Pesan</div>
+                                <div class="icon-desc">Komunikasi elektronik</div>
+                            </div>
+                            <div class="icon-item">
+                                <i class="fas fa-file-signature"></i>
+                                <div class="icon-title">Formulir Online</div>
+                                <div class="icon-desc">Pendaftaran, newsletter, survei</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="slide-nav">
+                        <button class="nav-button" id="prevBtn2">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        
+                        <div class="slide-indicators">
+                            <div class="indicator" data-slide="0"></div>
+                            <div class="indicator active" data-slide="1"></div>
+                            <div class="indicator" data-slide="2"></div>
+                            <div class="indicator" data-slide="3"></div>
+                            <div class="indicator" data-slide="4"></div>
+                            <div class="indicator" data-slide="5"></div>
+                        </div>
+                        
+                        <div class="slide-counter">Slide 2 dari 6</div>
+                        
+                        <button class="nav-button" id="nextBtn2">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Slide 3: Jejak Digital Pasif -->
+                <div class="slide">
+                    <div class="slide-header">
+                        <div class="slide-number">03</div>
+                        <h1 class="slide-title">Jejak Digital Pasif</span></h1>
+                    </div>
+                    
+                    <div class="slide-content">
+                        <p>Jejak digital pasif dikumpulkan <strong>tanpa sepengetahuan atau persetujuan</strong> pengguna, seringkali melalui proses otomatis di balik layar.</p>
+                        
+                        <div class="highlight-box">
+                            <p><i class="fas fa-eye-slash"></i> Jejak pasif biasanya tidak terlihat oleh pengguna dan dikumpulkan melalui teknologi pelacakan.</p>
+                        </div>
+                        
+                        <p><strong>Contoh Jejak Digital Pasif:</strong></p>
+                        <div class="icon-grid">
+                            <div class="icon-item">
+                                <i class="fas fa-cookie-bite"></i>
+                                <div class="icon-title">Cookies Browser</div>
+                                <div class="icon-desc">Data pelacakan di peramban</div>
+                            </div>
+                            <div class="icon-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <div class="icon-title">Data Lokasi</div>
+                                <div class="icon-desc">Lokasi GPS dari perangkat</div>
+                            </div>
+                            <div class="icon-item">
+                                <i class="fas fa-search"></i>
+                                <div class="icon-title">Riwayat Pencarian</div>
+                                <div class="icon-desc">Data pencarian di mesin telusur</div>
+                            </div>
+                            <div class="icon-item">
+                                <i class="fas fa-chart-line"></i>
+                                <div class="icon-title">Analitik Pengguna</div>
+                                <div class="icon-desc">Data perilaku di situs web</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="slide-nav">
+                        <button class="nav-button" id="prevBtn3">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        
+                        <div class="slide-indicators">
+                            <div class="indicator" data-slide="0"></div>
+                            <div class="indicator" data-slide="1"></div>
+                            <div class="indicator active" data-slide="2"></div>
+                            <div class="indicator" data-slide="3"></div>
+                            <div class="indicator" data-slide="4"></div>
+                            <div class="indicator" data-slide="5"></div>
+                        </div>
+                        
+                        <div class="slide-counter">Slide 3 dari 6</div>
+                        
+                        <button class="nav-button" id="nextBtn3">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Slide 4: Mengapa Jejak Digital Penting? -->
+                <div class="slide">
+                    <div class="slide-header">
+                        <div class="slide-number">04</div>
+                        <h1 class="slide-title">Mengapa jejak digital penting?</span>?</h1>
+                    </div>
+                    
+                    <div class="slide-content">
+                        <p>Jejak digital memiliki dampak signifikan pada kehidupan online dan offline kita. Berikut alasan mengapa penting memahami dan mengelolanya:</p>
+                        
+                        <div class="icon-grid">
+                            <div class="icon-item">
+                                <i class="fas fa-infinity"></i>
+                                <div class="icon-title">Bersifat Permanen</div>
+                                <div class="icon-desc">Sulit dihapus sepenuhnya dari internet</div>
+                            </div>
+                            <div class="icon-item">
+                                <i class="fas fa-user-tie"></i>
+                                <div class="icon-title">Reputasi Digital</div>
+                                <div class="icon-desc">Dicek perusahaan & institusi pendidikan</div>
+                            </div>
+                            <div class="icon-item">
+                                <i class="fas fa-shield-alt"></i>
+                                <div class="icon-title">Keamanan Data</div>
+                                <div class="icon-desc">Risiko pencurian identitas & phishing</div>
+                            </div>
+                            <div class="icon-item">
+                                <i class="fas fa-balance-scale"></i>
+                                <div class="icon-title">Implikasi Hukum</div>
+                                <div class="icon-desc">Dapat digunakan sebagai bukti hukum</div>
+                            </div>
+                        </div>
+                        
+                        <div class="highlight-box" style="margin-top: 2rem;">
+                            <p><i class="fas fa-exclamation-triangle"></i> <strong>Fakta Penting:</strong> 70% pemberi kerja mengecek jejak digital calon karyawan, dan 57% menolak pelamar berdasarkan temuan online.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="slide-nav">
+                        <button class="nav-button" id="prevBtn4">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        
+                        <div class="slide-indicators">
+                            <div class="indicator" data-slide="0"></div>
+                            <div class="indicator" data-slide="1"></div>
+                            <div class="indicator" data-slide="2"></div>
+                            <div class="indicator active" data-slide="3"></div>
+                            <div class="indicator" data-slide="4"></div>
+                            <div class="indicator" data-slide="5"></div>
+                        </div>
+                        
+                        <div class="slide-counter">Slide 4 dari 6</div>
+                        
+                        <button class="nav-button" id="nextBtn4">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Slide 5: Tips Menjaga Jejak Digital -->
+                <div class="slide">
+                    <div class="slide-header">
+                        <div class="slide-number">05</div>
+                        <h1 class="slide-title">Tips Menjaga Jejak Digital</h1>
+                    </div>
+                    
+                    <div class="slide-content">
+                        <p>Kelola jejak digital Anda dengan bijak untuk melindungi privasi dan reputasi online.</p>
+                        
+                        <div class="tips-container">
+                            <div class="tip-card">
+                                <div class="tip-icon tip-1">
+                                    <i class="fas fa-lock"></i>
+                                </div>
+                                <h3 class="tip-title">Perkuat Kata Sandi</h3>
+                                <p>Gunakan kata sandi unik dan kuat untuk setiap akun, dan aktifkan autentikasi dua faktor.</p>
+                            </div>
+                            
+                            <div class="tip-card">
+                                <div class="tip-icon tip-2">
+                                    <i class="fas fa-user-shield"></i>
+                                </div>
+                                <h3 class="tip-title">Atur Privasi</h3>
+                                <p>Tinjau dan atur pengaturan privasi di media sosial secara berkala. Batasi informasi yang dibagikan.</p>
+                            </div>
+                            
+                            <div class="tip-card">
+                                <div class="tip-icon tip-3">
+                                    <i class="fas fa-brain"></i>
+                                </div>
+                                <h3 class="tip-title">Berpikir Sebelum Posting</h3>
+                                <p>Pertimbangkan konsekuensi jangka panjang sebelum membagikan konten online.</p>
+                            </div>
+                            
+                            <div class="tip-card">
+                                <div class="tip-icon tip-4">
+                                    <i class="fas fa-trash-alt"></i>
+                                </div>
+                                <h3 class="tip-title">Bersihkan Jejak Lama</h3>
+                                <p>Hapus akun, postingan, dan komentar lama yang tidak relevan atau berisiko.</p>
+                            </div>
+                            
+                            <div class="tip-card">
+                                <div class="tip-icon tip-5">
+                                    <i class="fas fa-eye"></i>
+                                </div>
+                                <h3 class="tip-title">Waspada Phishing</h3>
+                                <p>Jangan klik tautan mencurigakan atau berbagi informasi pribadi dengan sumber tidak dikenal.</p>
+                            </div>
+                            
+                            <div class="tip-card">
+                                <div class="tip-icon tip-6">
+                                    <i class="fas fa-sync-alt"></i>
+                                </div>
+                                <h3 class="tip-title">Update Berkala</h3>
+                                <p>Perbarui perangkat lunak dan aplikasi untuk menutup kerentanan keamanan.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="slide-nav">
+                        <button class="nav-button" id="prevBtn5">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        
+                        <div class="slide-indicators">
+                            <div class="indicator" data-slide="0"></div>
+                            <div class="indicator" data-slide="1"></div>
+                            <div class="indicator" data-slide="2"></div>
+                            <div class="indicator" data-slide="3"></div>
+                            <div class="indicator active" data-slide="4"></div>
+                            <div class="indicator" data-slide="5"></div>
+                        </div>
+                        
+                        <div class="slide-counter">Slide 5 dari 6</div>
+                        
+                        <button class="nav-button" id="nextBtn5">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Slide 6: Kesimpulan -->
+                <div class="slide">
+                    <div class="slide-header">
+                        <div class="slide-number">06</div>
+                        <h1 class="slide-title">Kesimpulan</span></h1>
+                    </div>
+                    
+                    <div class="slide-content">
+                        <div class="highlight-box">
+                            <p><i class="fas fa-lightbulb"></i> <strong>Inti Pembelajaran:</strong> Jejak digital adalah cerminan identitas online kita yang membutuhkan pengelolaan bijak dan tanggung jawab.</p>
+                        </div>
+                        
+                        <p><strong>Poin-Poin Penting:</strong></p>
+                        
+                        <div class="icon-grid">
+                            <div class="icon-item">
+                                <i class="fas fa-check-circle"></i>
+                                <div class="icon-title">Dua Jenis Jejak</div>
+                                <div class="icon-desc">Aktif (disengaja) & Pasif (otomatis)</div>
+                            </div>
+                            <div class="icon-item">
+                                <i class="fas fa-check-circle"></i>
+                                <div class="icon-title">Bersifat Permanen</div>
+                                <div class="icon-desc">Sulit dihapus, mudah dilacak</div>
+                            </div>
+                            <div class="icon-item">
+                                <i class="fas fa-check-circle"></i>
+                                <div class="icon-title">Pengaruh Reputasi</div>
+                                <div class="icon-desc">Mempengaruhi peluang karir & pendidikan</div>
+                            </div>
+                            <div class="icon-item">
+                                <i class="fas fa-check-circle"></i>
+                                <div class="icon-title">Perlunya Kehati-hatian</div>
+                                <div class="icon-desc">Bijak berbagi, rutin periksa, kelola privasi</div>
+                            </div>
+                        </div>
+                        
+                        <div class="highlight-box" style="margin-top: 2rem; background: linear-gradient(135deg, #dbeafe, #f0f9ff);">
+                            <p><i class="fas fa-hand-point-right"></i> <strong>Pesan Utama:</strong> Anda adalah pengendali jejak digital Anda sendiri. Setiap tindakan online meninggalkan warisan digital yang akan membentuk reputasi Anda di dunia maya.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="slide-nav">
+                        <button class="nav-button" id="prevBtn6">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        
+                        <div class="slide-indicators">
+                            <div class="indicator" data-slide="0"></div>
+                            <div class="indicator" data-slide="1"></div>
+                            <div class="indicator" data-slide="2"></div>
+                            <div class="indicator" data-slide="3"></div>
+                            <div class="indicator" data-slide="4"></div>
+                            <div class="indicator active" data-slide="5"></div>
+                        </div>
+                        
+                        <div class="slide-counter">Slide 6 dari 6</div>
+                        
+                        <button class="nav-button" id="nextBtn6" disabled>
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <div class="footer">
+        <div class="footer-line"></div>
+        <p>Presentasi Jejak Digital | Modul Ajar Informatika</p>
+        <p><i class="far fa-copyright"></i> 2023 | Modern & Elegant Design</p>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const slides = document.querySelectorAll('.slide');
+            const indicators = document.querySelectorAll('.indicator');
+            const slideCounters = document.querySelectorAll('.slide-counter');
+            let currentSlide = 0;
+            
+            // Initialize all navigation buttons
+            const prevBtns = document.querySelectorAll('[id^="prevBtn"]');
+            const nextBtns = document.querySelectorAll('[id^="nextBtn"]');
+            
+            // Function to update slide
+            function updateSlide() {
+                // Hide all slides
+                slides.forEach(slide => {
+                    slide.classList.remove('active');
+                });
+                
+                // Show current slide
+                slides[currentSlide].classList.add('active');
+                
+                // Scroll to top of slide container when changing slides
+                document.querySelector('.slides-wrapper').scrollTop = 0;
+                
+                // Update indicators
+                indicators.forEach((indicator, index) => {
+                    if (index === currentSlide) {
+                        indicator.classList.add('active');
+                    } else {
+                        indicator.classList.remove('active');
+                    }
+                });
+                
+                // Update slide counter
+                slideCounters.forEach(counter => {
+                    counter.textContent = `Slide ${currentSlide + 1} dari 6`;
+                });
+                
+                // Update all navigation buttons state
+                updateNavButtons();
+            }
+            
+            // Function to update navigation buttons state
+            function updateNavButtons() {
+                // Update previous buttons
+                prevBtns.forEach(btn => {
+                    btn.disabled = currentSlide === 0;
+                });
+                
+                // Update next buttons
+                nextBtns.forEach(btn => {
+                    btn.disabled = currentSlide === slides.length - 1;
+                });
+            }
+            
+            // Function to go to previous slide
+            function prevSlide() {
+                if (currentSlide > 0) {
+                    currentSlide--;
+                    updateSlide();
+                }
+            }
+            
+            // Function to go to next slide
+            function nextSlide() {
+                if (currentSlide < slides.length - 1) {
+                    currentSlide++;
+                    updateSlide();
+                }
+            }
+            
+            // Add event listeners to all previous buttons
+            prevBtns.forEach(btn => {
+                btn.addEventListener('click', prevSlide);
+            });
+            
+            // Add event listeners to all next buttons
+            nextBtns.forEach(btn => {
+                btn.addEventListener('click', nextSlide);
+            });
+            
+            // Add event listeners to indicators
+            indicators.forEach(indicator => {
+                indicator.addEventListener('click', function() {
+                    const slideIndex = parseInt(this.getAttribute('data-slide'));
+                    currentSlide = slideIndex;
+                    updateSlide();
+                });
+            });
+            
+            // Keyboard navigation
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+                    prevSlide();
+                } else if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+                    nextSlide();
+                }
+            });
+            
+            // Initialize first slide
+            updateSlide();
+            
+            // Add smooth scrolling for slide content
+            const slideWrapper = document.querySelector('.slides-wrapper');
+            slideWrapper.addEventListener('wheel', function(e) {
+                // Jika user melakukan scroll di dalam slide, biarkan scroll normal
+                // Tidak ada interupsi dengan navigasi slide
+            }, { passive: true });
+            
+            // Add hover effects to interactive elements
+            const interactiveElements = document.querySelectorAll('.icon-item, .tip-card, .nav-button');
+            interactiveElements.forEach(element => {
+                element.addEventListener('mouseenter', function() {
+                    this.style.transform = this.style.transform + ' scale(1.02)';
+                });
+                
+                element.addEventListener('mouseleave', function() {
+                    this.style.transform = this.style.transform.replace(' scale(1.02)', '');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
